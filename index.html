@@ -1,0 +1,645 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Next-Gen Creative | Professional Design Studio</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --primary: #ff9500;
+      --secondary: #1a1a1a;
+      --accent: #22c55e;
+      --text: #333;
+      --light: #f5f5f5;
+      --white: #fff;
+    }
+
+    body {
+      font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      color: var(--text);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* Navigation */
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      background: rgba(255, 255, 255, 0.98);
+      backdrop-filter: blur(10px);
+      padding: 1.5rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      z-index: 1000;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+    }
+
+    .logo {
+      font-size: 1.8rem;
+      font-weight: 800;
+      letter-spacing: -1px;
+    }
+
+    .logo span {
+      color: var(--primary);
+    }
+
+    nav ul {
+      display: flex;
+      list-style: none;
+      gap: 3rem;
+      align-items: center;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: var(--text);
+      font-weight: 600;
+      font-size: 0.95rem;
+      transition: color 0.3s;
+    }
+
+    nav a:hover {
+      color: var(--primary);
+    }
+
+    /* Hero Section */
+    .hero {
+      margin-top: 80px;
+      min-height: calc(100vh - 80px);
+      background: linear-gradient(135deg, #fff 0%, #f9f9f9 100%);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 4rem 2rem;
+      max-width: 1400px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .hero-content {
+      flex: 1;
+      padding-right: 3rem;
+    }
+
+    .hero-content h1 {
+      font-size: 3.5rem;
+      line-height: 1.2;
+      margin-bottom: 1.5rem;
+      font-weight: 800;
+    }
+
+    .hero-content h1 span {
+      color: var(--primary);
+      display: inline;
+    }
+
+    .hero-content p {
+      font-size: 1.2rem;
+      color: #666;
+      margin-bottom: 2rem;
+      line-height: 1.8;
+    }
+
+    .cta-buttons {
+      display: flex;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      padding: 1rem 2.5rem;
+      border: none;
+      border-radius: 8px;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.3s;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-family: inherit;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: var(--white);
+      box-shadow: 0 10px 30px rgba(255, 149, 0, 0.3);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 15px 40px rgba(255, 149, 0, 0.4);
+      background: #e88500;
+    }
+
+    .btn-secondary {
+      background: var(--secondary);
+      color: var(--white);
+    }
+
+    .btn-secondary:hover {
+      background: #333;
+      transform: translateY(-2px);
+    }
+
+    .hero-image {
+      flex: 1;
+      text-align: center;
+    }
+
+    .hero-image img {
+      max-width: 100%;
+      height: auto;
+      animation: float 3s ease-in-out infinite;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-20px); }
+    }
+
+    /* Section Titles */
+    .section-title {
+      text-align: center;
+      margin-bottom: 4rem;
+    }
+
+    .section-title h2 {
+      font-size: 2.8rem;
+      margin-bottom: 1rem;
+      font-weight: 800;
+    }
+
+    .section-title h2 span {
+      color: var(--primary);
+    }
+
+    .section-title p {
+      font-size: 1.1rem;
+      color: #666;
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    /* Portfolio Section */
+    .portfolio {
+      padding: 6rem 2rem;
+      background: var(--light);
+    }
+
+    .portfolio-container {
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+
+    .portfolio-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 2rem;
+    }
+
+    .portfolio-item {
+      background: var(--white);
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+      transition: all 0.3s;
+      cursor: pointer;
+    }
+
+    .portfolio-item:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+    }
+
+    .portfolio-item img {
+      width: 100%;
+      height: 280px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .portfolio-info {
+      padding: 1.5rem;
+      text-align: center;
+    }
+
+    .portfolio-info h3 {
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+      color: var(--text);
+    }
+
+    /* Services Section */
+    .services {
+      padding: 6rem 2rem;
+      background: var(--white);
+    }
+
+    .services-container {
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2rem;
+    }
+
+    .service-card {
+      padding: 2rem;
+      border-radius: 12px;
+      background: #f9f9f9;
+      text-align: center;
+      transition: all 0.3s;
+      border: 2px solid transparent;
+    }
+
+    .service-card:hover {
+      border-color: var(--primary);
+      background: rgba(255, 149, 0, 0.05);
+      transform: translateY(-5px);
+    }
+
+    .service-icon {
+      font-size: 3rem;
+      margin-bottom: 1rem;
+    }
+
+    .service-card h3 {
+      font-size: 1.5rem;
+      margin-bottom: 1rem;
+      font-weight: 700;
+    }
+
+    .service-card p {
+      color: #666;
+      line-height: 1.8;
+    }
+
+    /* CTA Section */
+    .cta-section {
+      padding: 6rem 2rem;
+      background: linear-gradient(135deg, var(--secondary) 0%, #333 100%);
+      color: var(--white);
+      text-align: center;
+    }
+
+    .cta-section h2 {
+      font-size: 2.5rem;
+      margin-bottom: 1.5rem;
+      font-weight: 800;
+    }
+
+    .cta-section p {
+      font-size: 1.2rem;
+      margin-bottom: 2rem;
+      opacity: 0.9;
+      max-width: 600px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .cta-buttons-dark {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .btn-whatsapp {
+      background: #25d366;
+      color: var(--white);
+      padding: 0.9rem 2rem;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      transition: all 0.3s;
+    }
+
+    .btn-whatsapp:hover {
+      background: #20ba5a;
+      transform: translateY(-2px);
+      box-shadow: 0 10px 25px rgba(37, 211, 102, 0.3);
+    }
+
+    .btn-telegram {
+      background: #0088cc;
+      color: var(--white);
+      padding: 0.9rem 2rem;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      transition: all 0.3s;
+    }
+
+    .btn-telegram:hover {
+      background: #0077b5;
+      transform: translateY(-2px);
+      box-shadow: 0 10px 25px rgba(0, 136, 204, 0.3);
+    }
+
+    /* Footer */
+    footer {
+      background: var(--secondary);
+      color: var(--white);
+      padding: 2rem;
+      text-align: center;
+      border-top: 1px solid #333;
+    }
+
+    footer p {
+      opacity: 0.8;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      nav {
+        flex-direction: column;
+        gap: 1rem;
+      }
+
+      nav ul {
+        gap: 1.5rem;
+      }
+
+      .hero {
+        flex-direction: column;
+        margin-top: 150px;
+        padding: 2rem 1rem;
+      }
+
+      .hero-content {
+        padding-right: 0;
+        margin-bottom: 2rem;
+      }
+
+      .hero-content h1 {
+        font-size: 2.5rem;
+      }
+
+      .portfolio-grid {
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 1rem;
+      }
+
+      .portfolio-item img {
+        height: 200px;
+      }
+
+      .section-title h2 {
+        font-size: 2rem;
+      }
+
+      .cta-section h2 {
+        font-size: 1.8rem;
+      }
+
+      .cta-buttons {
+        flex-direction: column;
+      }
+
+      .btn {
+        width: 100%;
+        justify-content: center;
+      }
+    }
+
+    /* Loading animation */
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .fade-in {
+      animation: fadeIn 0.6s ease-out;
+    }
+
+    /* Scroll to top button */
+    .scroll-to-top {
+      position: fixed;
+      bottom: 2rem;
+      right: 2rem;
+      background: var(--primary);
+      color: white;
+      border: none;
+      border-radius: 50%;
+      width: 50px;
+      height: 50px;
+      font-size: 1.5rem;
+      cursor: pointer;
+      display: none;
+      z-index: 999;
+      transition: all 0.3s;
+      box-shadow: 0 5px 15px rgba(255, 149, 0, 0.3);
+    }
+
+    .scroll-to-top:hover {
+      background: #e88500;
+      transform: translateY(-3px);
+    }
+
+    .scroll-to-top.show {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+  </style>
+</head>
+<body>
+  <!-- Navigation -->
+  <nav>
+    <div class="logo">NEXT<span>-GEN</span></div>
+    <ul>
+      <li><a href="#home">Home</a></li>
+      <li><a href="#portfolio">Portfolio</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="hero" id="home">
+    <div class="hero-content fade-in">
+      <h1>Premium <span>Design Studio</span><br>for Your Brand</h1>
+      <p>We create stunning logos, branding, packaging designs, and creative solutions that make your business stand out. Award-winning designs by professionals.</p>
+      <div class="cta-buttons">
+        <button class="btn btn-primary" onclick="scrollToSection('contact')">
+          ✨ Get Started
+        </button>
+        <button class="btn btn-secondary" onclick="scrollToSection('portfolio')">
+          📁 View Portfolio
+        </button>
+      </div>
+    </div>
+    <div class="hero-image">
+      <div style="font-size: 6rem;">🎨</div>
+    </div>
+  </section>
+
+  <!-- Portfolio Section -->
+  <section class="portfolio" id="portfolio">
+    <div class="portfolio-container">
+      <div class="section-title">
+        <h2>Our <span>Portfolio</span></h2>
+        <p>Showcase of professional designs we've created for brands and businesses</p>
+      </div>
+      <div class="portfolio-grid" id="portfolioGrid"></div>
+    </div>
+  </section>
+
+  <!-- Services Section -->
+  <section class="services" id="services">
+    <div class="services-container">
+      <div class="section-title">
+        <h2>Our <span>Services</span></h2>
+        <p>Comprehensive design solutions for every need</p>
+      </div>
+      <div class="services-grid">
+        <div class="service-card">
+          <div class="service-icon">🎯</div>
+          <h3>Logo Design</h3>
+          <p>Custom logo designs that capture your brand identity and leave lasting impressions</p>
+        </div>
+        <div class="service-card">
+          <div class="service-icon">📦</div>
+          <h3>Packaging Design</h3>
+          <p>Eye-catching product packaging that attracts customers and enhances shelf appeal</p>
+        </div>
+        <div class="service-card">
+          <div class="service-icon">🎨</div>
+          <h3>Branding</h3>
+          <p>Complete branding solutions including guidelines, color schemes, and visual identity</p>
+        </div>
+        <div class="service-card">
+          <div class="service-icon">📱</div>
+          <h3>Social Media Design</h3>
+          <p>Professional graphics optimized for all social media platforms</p>
+        </div>
+        <div class="service-card">
+          <div class="service-icon">🖼️</div>
+          <h3>Print Design</h3>
+          <p>Business cards, flyers, posters, and other print materials</p>
+        </div>
+        <div class="service-card">
+          <div class="service-icon">✨</div>
+          <h3>Brand Strategy</h3>
+          <p>Strategic design consulting to help your brand succeed in the market</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA Section -->
+  <section class="cta-section" id="contact">
+    <h2>Ready to Transform Your Brand?</h2>
+    <p>Get in touch with our team of experienced designers and let's create something amazing together</p>
+    <div class="cta-buttons-dark">
+      <a href="https://wa.me/251961616048?text=Hi%20Next-Gen%20Creative!%20I%20am%20interested%20in%20your%20design%20services." class="btn-whatsapp" target="_blank">
+        💬 WhatsApp
+      </a>
+      <a href="https://t.me/nextgencreative" class="btn-telegram" target="_blank">
+        ✈️ Telegram
+      </a>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <p>&copy; 2025 Next-Gen Creative. All rights reserved. | Premium Design Studio</p>
+  </footer>
+
+  <!-- Scroll to Top Button -->
+  <button class="scroll-to-top" id="scrollToTopBtn" onclick="scrollToTop()">↑</button>
+
+  <script>
+    // Portfolio data
+    const portfolioImages = [
+      { name: '2522.jpg', title: 'Design Project 1' },
+      { name: 'ala.jpg', title: 'Design Project 2' },
+      { name: 'asaa.jpg', title: 'Design Project 3' },
+      { name: 'awa.jpg', title: 'Design Project 4' },
+      { name: 'IMG_4941.JPG', title: 'Design Project 5' },
+      { name: 'IMG_4942.JPG', title: 'Design Project 6' },
+      { name: 'IMG_4948.JPG', title: 'Design Project 7' },
+      { name: 'IMG_4949.JPG', title: 'Design Project 8' },
+      { name: 'mk_3_copy.jpg', title: 'Design Project 9' },
+      { name: 'mk_4_copy__2_.jpg', title: 'Design Project 10' },
+      { name: 'mk_4_copy__3_.jpg', title: 'Design Project 11' },
+      { name: 'mk_4_copy.jpg', title: 'Design Project 12' },
+      { name: 'mk_5_copy.jpg', title: 'Design Project 13' },
+      { name: 'mk1_copy.jpg', title: 'Design Project 14' },
+      { name: 'photo_2026-03-02_06-23-53.jpg', title: 'Design Project 15' },
+      { name: 'photo_2026-03-02_06-24-02.jpg', title: 'Design Project 16' },
+      { name: 'sassa_-_Copy.jpg', title: 'Design Project 17' },
+      { name: 'see.jpg', title: 'Design Project 18' },
+      { name: 'Taza.jpg', title: 'Design Project 19' }
+    ];
+
+    // Load portfolio
+    function loadPortfolio() {
+      const grid = document.getElementById('portfolioGrid');
+      portfolioImages.forEach((item, index) => {
+        const div = document.createElement('div');
+        div.className = 'portfolio-item fade-in';
+        div.style.animationDelay = `${index * 0.1}s`;
+        div.innerHTML = `
+          <img src="img/${item.name}" alt="${item.title}" loading="lazy">
+          <div class="portfolio-info">
+            <h3>${item.title}</h3>
+          </div>
+        `;
+        grid.appendChild(div);
+      });
+    }
+
+    // Smooth scroll
+    function scrollToSection(id) {
+      const element = document.getElementById(id);
+      element?.scrollIntoView({ behavior: 'smooth' });
+    }
+
+    // Scroll to top
+    function scrollToTop() {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // Show/hide scroll to top button
+    window.addEventListener('scroll', () => {
+      const btn = document.getElementById('scrollToTopBtn');
+      if (window.scrollY > 500) {
+        btn.classList.add('show');
+      } else {
+        btn.classList.remove('show');
+      }
+    });
+
+    // Initialize
+    document.addEventListener('DOMContentLoaded', loadPortfolio);
+  </script>
+</body>
+</html>

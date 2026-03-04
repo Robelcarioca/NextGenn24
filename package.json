@@ -1,0 +1,22 @@
+{
+  "name": "next-gen-creative-portfolio",
+  "version": "1.0.0",
+  "description": "Professional Design Studio - Next-Gen Creative Portfolio",
+  "main": "index.html",
+  "scripts": {
+    "dev": "python -m http.server 3000",
+    "build": "echo 'Static site - no build needed'"
+  },
+  "keywords": [
+    "design",
+    "portfolio",
+    "creative",
+    "branding",
+    "logo"
+  ],
+  "author": "Next-Gen Creative",
+  "license": "MIT",
+  "engines": {
+    "node": "24.x"
+  }
+}
